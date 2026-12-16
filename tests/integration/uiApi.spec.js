@@ -107,9 +107,11 @@ intCase("TC_INT_008", async ({ bank }, info) => {
   await bank.transfer.send(a, b, "6.54");
   await bank.transfer.success();
   await bank.history.open(a);
-  const uiIds = (await bank.history.entries()).map((e) => Number(e.id));
   const rows = await api.history();
   expect(rows.some((r) => r.amount === 6.54)).toBe(true);
+  // The activity table is filled in by Ajax, so wait for every row.
+  await expect(bank.history.rows).toHaveCount(rows.length);
+  const uiIds = (await bank.history.entries()).map((e) => Number(e.id));
   expect(uiIds.sort()).toEqual(rows.map((r) => r.id).sort());
 });
 
