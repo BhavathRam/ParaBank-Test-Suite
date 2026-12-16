@@ -69,7 +69,7 @@ pipeline {
     }
     post {
         always {
-            archiveArtifacts artifacts: 'reports/**,logs/**', allowEmptyArchive: true
+            archiveArtifacts artifacts: 'reports/**,logs/**,docs/DefectReport.xlsx', allowEmptyArchive: true
             junit testResults: 'reports/junit/results.xml', allowEmptyResults: true
             publishHTML(target: [
                 reportName: 'ParaBank-Test-Suite',

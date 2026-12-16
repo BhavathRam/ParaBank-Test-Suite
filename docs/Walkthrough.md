@@ -38,7 +38,7 @@ A passing check needs the confirmation message **and** the right balances on the
 2. **Fresh customer per test.** Tests do not share data, so they can run in any order.
 3. **Money in cents.** Whole numbers avoid rounding errors such as 0.1 + 0.2.
 4. **Exact expected results.** Each test states one expected outcome, not a loose pattern.
-5. **The suite does not know defects in advance.** Each test states the correct behaviour and reports exactly what happened. When the application misbehaves, the test fails, and the failure is recorded as a defect in the defect report. See [DefectReport-Addendum.md](DefectReport-Addendum.md).
+5. **The suite does not know defects in advance.** Each test states the correct behaviour and reports exactly what happened. When the application misbehaves, the test fails, and the failure is recorded as a defect in the defect report. See [DefectReport.xlsx](DefectReport.xlsx).
 6. **One worker and a delay between tests.** The demo site is shared and rate limits heavy use.
 7. **Jenkins is the only CI.** The pipeline installs, runs `npm run check`, runs the tests, and publishes the report.
 

@@ -278,3 +278,65 @@ function checkReport() {
       " attempts.",
   );
 }
+
+if (process.argv.includes("--check")) {
+  const { test } = require("node:test");
+  const assert = require("node:assert/strict");
+  test("failure reviews keep manual edits and use only final eligible results", async (t) => {
+    const Excel = require("exceljs");
+    const fs = require("node:fs");
+    const path = require("node:path");
+    const { updateDefects } = require("./defects");
+    const dir = fs.mkdtempSync(
+      path.join(require("node:os").tmpdir(), "pb-review-"),
+    );
+    const file = path.join(dir, "review.xlsx");
+    t.after(() => {
+      fs.rmSync(file, { force: true });
+      fs.rmdirSync(dir);
+    });
+    const book = new Excel.Workbook();
+    book.addWorksheet("Defect report").addRow(["D20", "TC_API_006"]);
+    await book.xlsx.writeFile(file);
+    const failure = {
+      title: "TC_API_006 example",
+      browser: "api",
+      environment: "demo",
+      status: "failed",
+      failure: "Expected rejection\nReceived: 200\npassword: secret",
+    };
+    const rows = [
+      failure,
+      { ...failure, status: "passed" },
+      { ...failure, browser: "b", status: "blocked" },
+      { ...failure, browser: "c", failure: "HTTP 429" },
+      { ...failure, browser: "d", status: "skipped" },
+      {
+        ...failure,
+        browser: "e",
+        failure: "worker process exited unexpectedly",
+      },
+    ];
+    assert.equal(await updateDefects(rows, file), 0);
+    await updateDefects([failure], file);
+    const read = async () => {
+      const w = new Excel.Workbook();
+      await w.xlsx.readFile(file);
+      return w.getWorksheet("Failure review");
+    };
+    const first = await read();
+    first.getCell("M2").value = "Reviewed";
+    first.getCell("N2").value = "Keep this";
+    first.getCell("N2").note = "Manual note";
+    await first.workbook.xlsx.writeFile(file);
+    await updateDefects([failure, failure], file);
+    const sheet = await read();
+    assert.equal(sheet.rowCount, 2);
+    assert.equal(sheet.getCell("A2").text, "D21");
+    assert.equal(sheet.getCell("E2").text, "D20");
+    assert.equal(sheet.getCell("M2").text, "Reviewed");
+    assert.equal(sheet.getCell("N2").text, "Keep this");
+    assert.equal(sheet.getCell("N2").note, "Manual note");
+    assert.ok(!JSON.stringify(sheet.getRow(2).values).includes("secret"));
+  });
+}

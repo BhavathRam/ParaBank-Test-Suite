@@ -28,7 +28,7 @@ For example, when a customer transfers $10, the tests check that the source acco
 
 The suite covers valid inputs, invalid inputs, boundary values and unusual actions such as submitting the same transfer twice. The smoke tests are a selection of these 117 cases.
 
-[View test cases](docs/TestCases.xlsx) | [Find tests by module](docs/TraceabilityMatrix.md) | [Review findings](docs/DefectReport.xlsx) | [Project walkthrough](docs/Walkthrough.md)
+[Word test cases](docs/TestCases.docx) | [Excel execution snapshot](docs/TestCases.xlsx) | [Find tests by module](docs/TraceabilityMatrix.md) | [Review findings](docs/DefectReport.xlsx) | [Project walkthrough](docs/Walkthrough.md)
 
 ## Project Structure
 
@@ -197,7 +197,9 @@ On the public demo, keep `workers` at 1 so tests run one at a time. The default 
 
 - Read [AGENTS.md](AGENTS.md) for the naming, locator and assertion rules.
 - Before opening a change, run `npm run check` and `npx prettier --check` on the files you changed.
-- Defects are recorded in [the defect report](docs/DefectReport.xlsx), not in the test code. A test that fails because the application misbehaves is reported as failed.
+- After npm test runs and retries, open **Failure review** in [DefectReport.xlsx](docs/DefectReport.xlsx). Each case, environment and browser has one review ID. Related defects point to historical findings for the same case. Confirm the cause before treating a failure as a defect.
+- Repeat failures refresh evidence and retain your status and comments. Passing reruns leave earlier reviews open for manual resolution. Skips, blocked requests, rate limits and worker exits are excluded. Screenshot links need the matching reports/html folder alongside docs.
+- Close Excel before execution. To retry a workbook update from saved results, run `node utils/defects.js`. Jenkins archives the workbook with the reports. A clean workspace starts from the checked-in workbook.
 - Jenkins is the only CI system for this project. See [Jenkins/Jenkins-setup.MD](Jenkins/Jenkins-setup.MD).
 
 ## Test Reports and Screenshots

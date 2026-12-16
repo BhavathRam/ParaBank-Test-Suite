@@ -224,6 +224,8 @@ async function run(mode, args, launch) {
       return a;
     }, {}),
   );
+  const count = await require("./defects").updateDefects(rows);
+  console.log("Failure reviews updated:", count);
   return outcome(rows);
 }
 module.exports = {
