@@ -4,8 +4,6 @@
 
 This project uses Playwright and JavaScript to test the [ParaBank demo application](https://parabank.parasoft.com/parabank/index.htm). It checks registration, login, account creation, transfers, bill payments and transaction history.
 
-For example, when a customer transfers $10, the tests check that the source account loses $10, the destination gains $10 and both transactions appear in the account history.
-
 **New to the project?** Follow [Installation](#installation), then run the [10 smoke tests](#running-tests) before trying the full suite.
 
 ## Technologies Used
