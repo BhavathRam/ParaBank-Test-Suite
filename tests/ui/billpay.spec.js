@@ -1,24 +1,6 @@
-const { defineCases, expect } = require("../../utils/test");
+const { caseTest, expect } = require("../../utils/test");
 const { cents, dollars } = require("../../utils/helpers");
 const { payee } = require("../../utils/testData");
-
-// Known product defects (see docs/DefectReport.xlsx and docs/DefectReport-Addendum.md).
-const D26 =
-  "D26: Bill Payment Complete is shown but the account is not debited";
-const KNOWN_DEFECTS = {
-  TC_BP_001: D26,
-  TC_BP_005: "D20: invalid payee phone number is accepted",
-  TC_BP_009: "D04: zero amount payment is accepted",
-  TC_BP_010: "D04: negative amount payment is accepted",
-  TC_BP_012: "D17: payment above the balance is accepted (confirm policy)",
-  TC_BP_013: D26,
-  TC_BP_014: D26,
-  TC_BP_015: D26,
-  TC_BP_016: D26,
-  TC_BP_017: D26,
-  TC_BP_018: D26,
-};
-const caseTest = defineCases(KNOWN_DEFECTS);
 
 const BLANK_PAYEE = Object.fromEntries(Object.keys(payee).map((k) => [k, ""]));
 const ANY_ERROR = /required|valid|amount|insufficient|error/i;

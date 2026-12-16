@@ -38,7 +38,7 @@ A passing check needs the confirmation message **and** the right balances on the
 2. **Fresh customer per test.** Tests do not share data, so they can run in any order.
 3. **Money in cents.** Whole numbers avoid rounding errors such as 0.1 + 0.2.
 4. **Exact expected results.** Each test states one expected outcome, not a loose pattern.
-5. **Known defects use `test.fail()`.** The test keeps the correct expectation. It passes while the bug exists and turns red as an "unexpected pass" when the bug is fixed. The defect ID is attached to the test. See [DefectReport-Addendum.md](DefectReport-Addendum.md).
+5. **The suite does not know defects in advance.** Each test states the correct behaviour and reports exactly what happened. When the application misbehaves, the test fails, and the failure is recorded as a defect in the defect report. See [DefectReport-Addendum.md](DefectReport-Addendum.md).
 6. **One worker and a delay between tests.** The demo site is shared and rate limits heavy use.
 7. **Jenkins is the only CI.** The pipeline installs, runs `npm run check`, runs the tests, and publishes the report.
 
@@ -51,6 +51,6 @@ A passing check needs the confirmation message **and** the right balances on the
 
 ## Questions to expect
 
-- *Why mark defects instead of changing the expected result?* The requirement is correct behaviour. Changing it would hide the bug.
+- *Why do some tests fail?* They check correct behaviour and the application does not meet it. Each failure is a finding. Changing the expected result to match the site would hide the bug.
 - *Why not retry failing tests?* A retry could submit a payment twice and mask a real defect.
-- *What would you add next?* Run all three browsers in Jenkins, and merge D21 to D26 into the defect workbook.
+- *What would you add next?* Run all three browsers in Jenkins, and merge D21 to D35 into the defect workbook.

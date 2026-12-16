@@ -1,16 +1,4 @@
-const { defineCases, expect } = require("../../utils/test");
-
-// Known product defects (see docs/DefectReport.xlsx).
-const D26 =
-  "D26: Bill Payment Complete is shown but the account is not debited";
-const KNOWN_DEFECTS = {
-  TC_EXT_006: D26,
-  TC_EXT_007: D26,
-  TC_EXT_009: D26,
-  TC_EXT_002:
-    "D03: a negative transfer is accepted and posts entries to both accounts",
-};
-const caseTest = defineCases(KNOWN_DEFECTS);
+const { caseTest, expect } = require("../../utils/test");
 
 // Registers a customer with two accounts and returns shortcuts for common steps.
 async function start(bank) {

@@ -55,8 +55,7 @@ const test = base.extend({
       history,
       setup,
     });
-    // Capture a screenshot whenever the test body failed, including cases
-    // marked test.fail() for a known defect, so the report shows the evidence.
+    // Capture a screenshot whenever the test body failed.
     if (["failed", "timedOut"].includes(info.status) && !page.isClosed()) {
       try {
         if (
@@ -117,23 +116,13 @@ function caseInfo(id) {
 }
 
 /**
- * Returns a `caseTest(id, body)` function bound to a spec's known defects.
- * Title and tags come from the catalog. A case listed in `defects` keeps its
- * original expectations and is declared with test.fail(): it passes while the
- * defect exists and reports an unexpected pass once the product is fixed.
+ * Declares one test for a catalog case. The title and tags come from the
+ * catalog. The test states the correct behaviour, so it fails whenever the
+ * application does not meet it.
  */
-function defineCases(defects = {}) {
-  return (id, body) => {
-    const { title, tag } = caseInfo(id);
-    const defect = defects[id];
-    if (defect)
-      test.fail(
-        title,
-        { tag, annotation: { type: "defect", description: defect } },
-        body,
-      );
-    else test(title, { tag }, body);
-  };
+function caseTest(id, body) {
+  const { title, tag } = caseInfo(id);
+  test(title, { tag }, body);
 }
 
-module.exports = { test, caseInfo, defineCases, expect };
+module.exports = { test, caseInfo, caseTest, expect };

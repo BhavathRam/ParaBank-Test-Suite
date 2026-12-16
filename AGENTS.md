@@ -12,7 +12,7 @@ Rules for anyone (human or AI assistant) changing this test suite.
 
 - One `test()` per catalog case. The title starts with the case ID, for example `TC_FT_001 Verify transfer with valid amount`. Take the title and tags from `caseInfo()`, not from a hand-typed string.
 - Assert exact outcomes. Do not use broad regexes that accept several outcomes, unless the case explicitly allows more than one (for example, self-transfer in TC_FT_012).
-- Known product defects are marked with `test.fail()` and a defect ID, so they fail loudly when fixed. Do not delete failing cases to get a green build.
+- The suite does not know defects in advance. A test states the correct behaviour and fails when the application does not meet it. Record each defect in `docs/DefectReport.xlsx`. Do not mark tests as expected failures (no `test.fail()`), and do not delete failing cases to get a green build.
 - No `waitForTimeout`. Use web-first assertions (`expect(locator).toHaveText(...)`). There is no linter, so review for this by hand.
 - Test data comes from `utils/testData.js`. Never use real customer or account data. The demo is shared: do not add cleanup that deletes data.
 

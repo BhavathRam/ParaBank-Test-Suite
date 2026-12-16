@@ -1,6 +1,4 @@
-const { defineCases, expect } = require("../../utils/test");
-
-const caseTest = defineCases();
+const { caseTest, expect } = require("../../utils/test");
 
 caseTest("TC_AO_001", async ({ bank }) => {
   const { setup, overview } = bank;

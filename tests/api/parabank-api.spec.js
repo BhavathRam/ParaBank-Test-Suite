@@ -38,14 +38,10 @@ apiCase("TC_API_005", async (api) => {
     ).toHaveLength(1);
   }
 });
-apiCase(
-  "TC_API_006",
-  async (api) => {
-    await api.open();
-    await api.reject(() => api.transfer("-1"));
-  },
-  "D03: REST transfer accepts a negative amount",
-);
+apiCase("TC_API_006", async (api) => {
+  await api.open();
+  await api.reject(() => api.transfer("-1"));
+});
 apiCase("TC_API_007", async (api) => {
   const receipt = await api.json(await api.bill("5.25"));
   expect(receipt).toMatchObject({
@@ -55,13 +51,9 @@ apiCase("TC_API_007", async (api) => {
   });
   expect((await api.balances())[api.a]).toBe(api.start - 525);
 });
-apiCase(
-  "TC_API_008",
-  async (api) => {
-    await api.reject(() => api.bill("-2"));
-  },
-  "D04: REST bill payment accepts a negative amount",
-);
+apiCase("TC_API_008", async (api) => {
+  await api.reject(() => api.bill("-2"));
+});
 apiCase("TC_API_009", async (api) => {
   await api.open();
   await api.send("4.56");

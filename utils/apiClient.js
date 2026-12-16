@@ -224,11 +224,8 @@ class BankApi {
     ).toEqual(history);
   }
 }
-/**
- * Defines one API test per catalog case. `defect` (optional) marks a known
- * product defect with test.fail(), like the UI specs do.
- */
-function apiCase(id, run, defect) {
+/** Defines one API test per catalog case. */
+function apiCase(id, run) {
   const c = require("./testData").cases.find((c) => c.id === id);
   const title = id + " " + c.title;
   const tag = [
@@ -243,12 +240,6 @@ function apiCase(id, run, defect) {
     await api.register();
     await run(api);
   };
-  if (defect)
-    test.fail(
-      title,
-      { tag, annotation: { type: "defect", description: defect } },
-      body,
-    );
-  else test(title, { tag }, body);
+  test(title, { tag }, body);
 }
 module.exports = { BankApi, apiCase, expect };

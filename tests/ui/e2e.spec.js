@@ -1,10 +1,4 @@
-const { defineCases, expect } = require("../../utils/test");
-
-// D26: the bill payment is confirmed but the debit never posts (see DefectReport-Addendum.md).
-const caseTest = defineCases({
-  TC_E2E_001:
-    "D26: Bill Payment Complete is shown but the account is not debited",
-});
+const { caseTest, expect } = require("../../utils/test");
 
 caseTest("TC_E2E_001", async ({ bank }) => {
   const { registration, login, accounts, overview, transfer, bills, history } =

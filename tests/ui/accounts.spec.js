@@ -1,16 +1,5 @@
-const { defineCases, expect } = require("../../utils/test");
+const { caseTest, expect } = require("../../utils/test");
 const { dollars } = require("../../utils/helpers");
-
-// Known product defects (see docs/DefectReport.xlsx). Cases not yet confirmed
-// against the live demo are not listed.
-const KNOWN_DEFECTS = {
-  TC_ACC_005:
-    "D27: account opened with a balance below the minimum; the source goes negative",
-  TC_ACC_007:
-    "D27: account opened with a balance below the minimum; the source goes negative",
-  TC_ACC_012: "D28: double-clicking Open New Account creates two accounts",
-};
-const caseTest = defineCases(KNOWN_DEFECTS);
 
 // Opens an account of `type` from a fresh customer and checks the balances.
 async function expectOpened(bank, type, { double = false } = {}) {

@@ -2,12 +2,6 @@ const { test, expect } = require("../../utils/test");
 const { BankApi } = require("../../utils/apiClient");
 const { cases } = require("../../utils/testData");
 
-// Known product defects (see docs/DefectReport-Addendum.md). These two cases
-// depend on a bill payment, which the demo confirms but does not post.
-const D26 =
-  "D26: Bill Payment Complete is shown but the account is not debited";
-const KNOWN_DEFECTS = { TC_INT_006: D26, TC_INT_010: D26 };
-
 // One test per catalog case. Tags match the earlier suite: @integration, the
 // catalog module, and @smoke when the catalog says so.
 function intCase(id, body) {
@@ -19,14 +13,7 @@ function intCase(id, body) {
     ...(c.smoke ? ["@smoke"] : []),
   ];
   const title = id + " " + c.title;
-  const defect = KNOWN_DEFECTS[id];
-  if (defect)
-    test.fail(
-      title,
-      { tag, annotation: { type: "defect", description: defect } },
-      body,
-    );
-  else test(title, { tag }, body);
+  test(title, { tag }, body);
 }
 
 // Registers a customer through the UI, then links an API client to the same

@@ -1,13 +1,4 @@
-const { defineCases, expect } = require("../../utils/test");
-
-// Known product defects (see docs/DefectReport.xlsx). Confirm the rules for
-// phone, ZIP and minimum password length before treating these as final.
-const KNOWN_DEFECTS = {
-  TC_REG_006: "D18: alphanumeric phone number is accepted",
-  TC_REG_007: "D18: alphabetic ZIP code is accepted",
-  TC_REG_009: "D19: password below the configured minimum is accepted",
-};
-const caseTest = defineCases(KNOWN_DEFECTS);
+const { caseTest, expect } = require("../../utils/test");
 
 // Registers with invalid data and expects an error message.
 async function expectRegistrationError(

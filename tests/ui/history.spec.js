@@ -1,23 +1,5 @@
-const { defineCases, expect } = require("../../utils/test");
+const { caseTest, expect } = require("../../utils/test");
 const { cents } = require("../../utils/helpers");
-
-// Known product defects (see docs/DefectReport.xlsx). Cases not yet confirmed
-// against the live demo are not listed.
-const DATE_ROWS =
-  "D29: date search returns a row dated NaN-NaN-NaN with no description";
-const KNOWN_DEFECTS = {
-  TC_AO_012:
-    "D31: searching an unknown transaction ID shows an internal error page",
-  TC_AO_010:
-    "D34: the list and the detail page show different dates for one transaction (12-15 vs 12-16); confirm against server time zone",
-  TC_AO_013: DATE_ROWS,
-  TC_AO_014: DATE_ROWS,
-  TC_AO_015:
-    "D30: date range with the end before the start is accepted and returns results",
-  TC_AO_016: DATE_ROWS,
-  TC_AO_018: DATE_ROWS,
-};
-const caseTest = defineCases(KNOWN_DEFECTS);
 
 const dateText = (date) =>
   [date.getUTCMonth() + 1, date.getUTCDate(), date.getUTCFullYear()]

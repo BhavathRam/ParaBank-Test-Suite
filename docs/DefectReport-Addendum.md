@@ -20,6 +20,7 @@ Findings D03 and D16 already exist in the workbook. This run observed them again
 | D32 | TC_LOGIN_002, TC_LOGIN_003 | Login | Wrong username or password shows an internal error | Log in with an unknown username, or with the wrong password for a registered user. | "The username and password could not be verified." | "An internal error has occurred and has been logged." | Medium | Reported |
 | D33 | TC_LOGIN_006 | Login | Password is case-insensitive | Register, log out, log in with the password in lowercase. | Login refused. | Login succeeded and Accounts Overview loaded. The overview showed accounts that were not the test customer's, so this needs checking as well. | High | Needs confirmation |
 | D34 | TC_AO_010 | History | Transaction date differs between list and detail | Open a transfer from the activity list and compare its date with the list. | Same date in both. | List showed 12-15-2026; detail page showed 12-16-2026. Possibly a server time-zone effect. | Low | Needs confirmation |
+| D35 | TC_REG_010 | Registration | Username over 20 characters is refused as "already exists" | Register with a unique username of 21 or more characters (probed with 21, 25, 30, 100 and 256). | Account created, or a clear length message. | "This username already exists." for a unique name. 16 and 20 characters register normally, 21 does not. Whether the customer was created is unclear, because a later login with that name showed accounts that did not look like a new customer's. | Medium | Needs confirmation |
 
 ## Additional evidence for existing findings
 

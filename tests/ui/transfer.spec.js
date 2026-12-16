@@ -1,35 +1,10 @@
-const { defineCases, expect } = require("../../utils/test");
+const { caseTest, expect } = require("../../utils/test");
 const { cents, dollars } = require("../../utils/helpers");
 
 // Messages the demo shows for rejected amounts. One shared pattern until the
 // exact wording is confirmed against the live application.
 const REJECTION_MESSAGE =
   /invalid|required|enter a|insufficient|greater|positive|cannot|must be|not enough/i;
-
-// Known product defects (see docs/DefectReport.xlsx and docs/DefectReport-Addendum.md).
-// These cases keep their original expectations and are declared with test.fail(),
-// so they stay visible as failures-in-waiting and report an unexpected pass once fixed.
-const KNOWN_DEFECTS = {
-  TC_FT_002:
-    "D22: empty amount shows an internal error page, not a validation message",
-  TC_FT_003: "D23: zero amount is accepted with Transfer Complete",
-  TC_FT_004:
-    "D03: negative amount is accepted and moves money in the opposite direction",
-  TC_FT_005: "D22: non-numeric amount shows an internal error page",
-  TC_FT_006: "D22: special-character amount shows an internal error page",
-  TC_FT_007:
-    "D16: transfer above balance is accepted (overdraft; confirm policy)",
-  TC_FT_010:
-    "D25: 0.001 is accepted as $0.00 and the overview page then fails to load",
-  TC_FT_011:
-    "D16: transfer one cent above balance is accepted (overdraft; confirm policy)",
-  TC_FT_014:
-    "D24: 999999999999 is accepted and drives the source account hugely negative",
-  TC_FT_016:
-    "D21: double-clicking Transfer submits it twice and moves double the amount",
-};
-
-const caseTest = defineCases(KNOWN_DEFECTS);
 
 // Shared assertions for a transfer that the demo must reject.
 async function expectRejected({ transfer, overview, before }) {

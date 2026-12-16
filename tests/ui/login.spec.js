@@ -1,15 +1,4 @@
-const { defineCases } = require("../../utils/test");
-
-// D32: a wrong username or password shows an internal error page instead of a
-// credential message. The expectation below is the correct behaviour.
-const caseTest = defineCases({
-  TC_LOGIN_002:
-    "D32: invalid username shows an internal error instead of a credential message",
-  TC_LOGIN_006:
-    "D33: password is case-insensitive; a lowercase password logs in",
-  TC_LOGIN_003:
-    "D32: incorrect password shows an internal error instead of a credential message",
-});
+const { caseTest } = require("../../utils/test");
 
 // Registers a customer, confirms the account exists, then signs out.
 async function registeredAndLoggedOut({ registration, overview, login }) {

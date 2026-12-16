@@ -197,7 +197,7 @@ On the public demo, keep `workers` at 1 so tests run one at a time. The default 
 
 - Read [AGENTS.md](AGENTS.md) for the naming, locator and assertion rules.
 - Before opening a change, run `npm run check` and `npx prettier --check` on the files you changed.
-- Known product defects are tracked in [the defect report](docs/DefectReport.xlsx) and marked in the tests with `test.fail()`.
+- Defects are recorded in [the defect report](docs/DefectReport.xlsx), not in the test code. A test that fails because the application misbehaves is reported as failed.
 - Jenkins is the only CI system for this project. See [Jenkins/Jenkins-setup.MD](Jenkins/Jenkins-setup.MD).
 
 ## Test Reports and Screenshots
