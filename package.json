@@ -37,7 +37,9 @@
     "test:api:accounts": "cross-env TEST_TYPE=api SUITE=accounts node utils/run.js test",
     "test:api:transfer": "cross-env TEST_TYPE=api SUITE=transfer node utils/run.js test",
     "test:api:billpay": "cross-env TEST_TYPE=api SUITE=billpay node utils/run.js test",
-    "test:api:transactions": "cross-env TEST_TYPE=api SUITE=transactions node utils/run.js test"
+    "test:api:transactions": "cross-env TEST_TYPE=api SUITE=transactions node utils/run.js test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "keywords": [],
   "author": "",
@@ -49,5 +51,8 @@
     "prettier": "^3.10.3",
     "winston": "^3.19.0"
   },
-  "private": true
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  }
 }

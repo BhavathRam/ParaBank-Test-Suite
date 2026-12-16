@@ -1,3 +1,16 @@
+// CI for ParaBank-Test-Suite. Jenkins is the only CI system for this repository.
+// Requires the NodeJS and HTML Publisher plugins on the controller.
+
+// Run a shell command on Unix agents and a batch command on Windows agents.
+// `returnStatus` lets the caller decide how to treat a non-zero exit code.
+def run(String command, boolean returnStatus = false) {
+    if (isUnix()) {
+        return sh(script: command, returnStatus: returnStatus)
+    }
+    // Windows needs `call` before npm, which is a .cmd shim.
+    return bat(script: command.replaceAll('npm ', 'call npm '), returnStatus: returnStatus)
+}
+
 pipeline {
     agent any
     options {
@@ -16,7 +29,6 @@ pipeline {
     }
     environment {
         CI = 'true'
-
         RETRIES = '0'
     }
     stages {
@@ -24,32 +36,19 @@ pipeline {
             steps {
                 dir('reports') { deleteDir() }
                 dir('logs') { deleteDir() }
-                script {
-                    if (isUnix()) {
-                        sh 'npm ci && npm run check'
-                    } else {
-                        bat 'call npm ci && call npm run check'
-                    }
-                }
+                script { run('npm ci && npm run check') }
             }
         }
         stage('Install browsers') {
             steps {
-                script {
-                    if (isUnix()) {
-                        sh 'node utils/run.js install'
-                    } else {
-                        bat 'node utils/run.js install'
-                    }
-                }
+                script { run('node utils/run.js install') }
             }
         }
         stage('Run Playwright') {
             steps {
                 script {
-                    def status = isUnix() ?
-                        sh(script: 'node utils/run.js test', returnStatus: true) :
-                        bat(script: 'node utils/run.js test', returnStatus: true)
+                    def status = run('node utils/run.js test', true)
+                    // Exit code 2 means blocked cases remain; the build is unstable, not failed.
                     if (status == 2) {
                         unstable('Unresolved blocked or skipped cases')
                     } else if (status != 0) {
@@ -61,11 +60,7 @@ pipeline {
                 always {
                     script {
                         if (fileExists('reports/results.json')) {
-                            if (isUnix()) {
-                                sh 'npm run check:reports'
-                            } else {
-                                bat 'call npm run check:reports'
-                            }
+                            run('npm run check:reports')
                         }
                     }
                 }

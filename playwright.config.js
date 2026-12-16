@@ -15,7 +15,7 @@ module.exports = defineConfig({
     headless: cfg.headless,
     actionTimeout: 12000,
     navigationTimeout: 25000,
-    trace: "off",
+    trace: "retain-on-failure",
     video: "off",
     screenshot: "off",
   },

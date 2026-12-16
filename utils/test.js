@@ -77,31 +77,47 @@ const test = base.extend({
     }
   },
 });
+const MODULES = {
+  ACC: "accounts",
+  REG: "registration",
+  LOGIN: "login",
+  FT: "transfer",
+  BP: "billpay",
+  AO: null,
+  EXT: "extended",
+  E2E: "e2e",
+};
+
+// Title and tags for a case ID, read from the catalog so the code and
+// TestCases documentation cannot drift apart.
+function caseInfo(id) {
+  const c = cases.find((x) => x.id === id);
+  if (!c) throw Error("Unknown test case: " + id);
+  const group = id.split("_")[1];
+  const n = Number(id.slice(-3));
+  const module =
+    group === "AO"
+      ? n >= 5 && n <= 18
+        ? "history"
+        : "overview"
+      : MODULES[group];
+  return {
+    title: id + " " + c.title,
+    tag: [
+      "@regression",
+      "@ui",
+      "@module_" + module,
+      "@" + group.toLowerCase(),
+      // UI smoke is the first case of each group except the extended checks.
+      ...(n === 1 && group !== "EXT" ? ["@smoke"] : []),
+    ],
+  };
+}
+
 function scenario(group, n, run) {
   const id = "TC_" + group + "_" + String(n).padStart(3, "0");
-  const c = cases.find((c) => c.id === id);
-  test(
-    id + " " + c.title,
-    {
-      tag: [
-        "@regression",
-        "@ui",
-        "@module_" +
-          {
-            ACC: "accounts",
-            REG: "registration",
-            LOGIN: "login",
-            FT: "transfer",
-            BP: "billpay",
-            AO: n >= 5 && n <= 18 ? "history" : "overview",
-            EXT: "extended",
-            E2E: "e2e",
-          }[group],
-        "@" + group.toLowerCase(),
-        ...(n === 1 && group !== "EXT" ? ["@smoke"] : []),
-      ],
-    },
-    async ({ bank }) => run(bank),
-  );
+  const { title, tag } = caseInfo(id);
+
+  test(title, { tag }, async ({ bank }) => run(bank));
 }
-module.exports = { test, scenario, expect };
+module.exports = { test, scenario, caseInfo, expect };

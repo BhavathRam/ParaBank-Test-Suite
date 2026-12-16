@@ -193,6 +193,13 @@ You can also set `BASE_URL` and `API_BASE_URL` for a single run. These settings 
 
 On the public demo, keep `workers` at 1 so tests run one at a time. The default `testDelay` and `requestDelay` are both 3,000 milliseconds. The service may temporarily limit requests during busy periods.
 
+## Contributing
+
+- Read [AGENTS.md](AGENTS.md) for the naming, locator and assertion rules.
+- Before opening a change, run `npm run check` and `npx prettier --check` on the files you changed.
+- Known product defects are tracked in [the defect report](docs/DefectReport.xlsx) and marked in the tests with `test.fail()`.
+- Jenkins is the only CI system for this project. See [Jenkins/Jenkins-setup.MD](Jenkins/Jenkins-setup.MD).
+
 ## Test Reports and Screenshots
 
 After a run, open **`reports/html/index.html`** in a browser. This report includes the latest retry results. Use the filters to choose a browser, test type or status, or search for a case ID.
