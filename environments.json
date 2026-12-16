@@ -1,0 +1,53 @@
+{
+  "demo": {
+    "baseURL": "https://parabank.parasoft.com/parabank/",
+    "apiBaseURL": "https://parabank.parasoft.com/parabank/services/bank/",
+    "browser": "chromium",
+    "headless": true,
+    "workers": 1,
+    "retries": 0,
+    "testDelay": 3000,
+    "blockedRetryEnabled": true,
+    "blockedRetryCount": 2,
+    "blockedRetryDelay": 60000,
+    "logLevel": "info",
+    "apiTimeout": 30000,
+    "requestDelay": 3000,
+    "rateLimitDelay": 60000,
+    "maxRateLimitRetries": 2
+  },
+  "qa": {
+    "baseURL": "",
+    "apiBaseURL": "",
+    "browser": "chromium",
+    "headless": true,
+    "workers": 2,
+    "retries": 0,
+    "testDelay": 3000,
+    "blockedRetryEnabled": true,
+    "blockedRetryCount": 2,
+    "blockedRetryDelay": 60000,
+    "logLevel": "debug",
+    "apiTimeout": 30000,
+    "requestDelay": 3000,
+    "rateLimitDelay": 60000,
+    "maxRateLimitRetries": 2
+  },
+  "staging": {
+    "baseURL": "",
+    "apiBaseURL": "",
+    "browser": "chromium",
+    "headless": true,
+    "workers": 2,
+    "retries": 0,
+    "testDelay": 3000,
+    "blockedRetryEnabled": true,
+    "blockedRetryCount": 2,
+    "blockedRetryDelay": 60000,
+    "logLevel": "info",
+    "apiTimeout": 30000,
+    "requestDelay": 3000,
+    "rateLimitDelay": 60000,
+    "maxRateLimitRetries": 2
+  }
+}

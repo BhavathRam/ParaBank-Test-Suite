@@ -1,0 +1,89 @@
+pipeline {
+    agent any
+    options {
+        disableConcurrentBuilds()
+        timeout(time: 120, unit: 'MINUTES')
+        buildDiscarder(logRotator(daysToKeepStr: '7'))
+    }
+    parameters {
+        choice(name: 'TEST_ENV', choices: ['demo', 'qa', 'staging'], description: 'Target test environment')
+        choice(name: 'TEST_TYPE', choices: ['all', 'ui', 'api', 'integration'], description: 'Test layer')
+        choice(name: 'HEADLESS', choices: ['true', 'false'], description: 'Use false only on a graphical agent')
+        choice(name: 'BROWSER', choices: ['chromium', 'firefox', 'webkit', 'all'], description: 'Playwright browser')
+        choice(name: 'SUITE', choices: ['smoke', 'regression', 'registration', 'login', 'accounts', 'transfer', 'billpay', 'overview', 'history', 'e2e', 'extended', 'transactions'], description: 'Suite or module')
+        choice(name: 'WORKERS', choices: ['1', '2', '3', '4'], description: 'Use one worker on the shared demo')
+        choice(name: 'LOG_LEVEL', choices: ['info', 'debug', 'warn', 'error'], description: 'Consolidated log level')
+    }
+    environment {
+        CI = 'true'
+
+        RETRIES = '0'
+    }
+    stages {
+        stage('Prepare') {
+            steps {
+                dir('reports') { deleteDir() }
+                dir('logs') { deleteDir() }
+                script {
+                    if (isUnix()) {
+                        sh 'npm ci && npm run check'
+                    } else {
+                        bat 'call npm ci && call npm run check'
+                    }
+                }
+            }
+        }
+        stage('Install browsers') {
+            steps {
+                script {
+                    if (isUnix()) {
+                        sh 'node utils/run.js install'
+                    } else {
+                        bat 'node utils/run.js install'
+                    }
+                }
+            }
+        }
+        stage('Run Playwright') {
+            steps {
+                script {
+                    def status = isUnix() ?
+                        sh(script: 'node utils/run.js test', returnStatus: true) :
+                        bat(script: 'node utils/run.js test', returnStatus: true)
+                    if (status == 2) {
+                        unstable('Unresolved blocked or skipped cases')
+                    } else if (status != 0) {
+                        error('Test failure or execution error')
+                    }
+                }
+            }
+            post {
+                always {
+                    script {
+                        if (fileExists('reports/results.json')) {
+                            if (isUnix()) {
+                                sh 'npm run check:reports'
+                            } else {
+                                bat 'call npm run check:reports'
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    post {
+        always {
+            archiveArtifacts artifacts: 'reports/**,logs/**', allowEmptyArchive: true
+            junit testResults: 'reports/junit/results.xml', allowEmptyResults: true
+            publishHTML(target: [
+                reportName: 'ParaBank-Test-Suite',
+                reportDir: 'reports/html',
+                reportFiles: 'index.html',
+                keepAll: true,
+                alwaysLinkToLastBuild: true,
+                allowMissing: true
+            ])
+        }
+    }
+}
