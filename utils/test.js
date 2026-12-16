@@ -114,10 +114,24 @@ function caseInfo(id) {
   };
 }
 
-function scenario(group, n, run) {
-  const id = "TC_" + group + "_" + String(n).padStart(3, "0");
-  const { title, tag } = caseInfo(id);
-
-  test(title, { tag }, async ({ bank }) => run(bank));
+/**
+ * Returns a `caseTest(id, body)` function bound to a spec's known defects.
+ * Title and tags come from the catalog. A case listed in `defects` keeps its
+ * original expectations and is declared with test.fail(): it passes while the
+ * defect exists and reports an unexpected pass once the product is fixed.
+ */
+function defineCases(defects = {}) {
+  return (id, body) => {
+    const { title, tag } = caseInfo(id);
+    const defect = defects[id];
+    if (defect)
+      test.fail(
+        title,
+        { tag, annotation: { type: "defect", description: defect } },
+        body,
+      );
+    else test(title, { tag }, body);
+  };
 }
-module.exports = { test, scenario, caseInfo, expect };
+
+module.exports = { test, caseInfo, defineCases, expect };

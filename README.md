@@ -28,7 +28,7 @@ For example, when a customer transfers $10, the tests check that the source acco
 
 The suite covers valid inputs, invalid inputs, boundary values and unusual actions such as submitting the same transfer twice. The smoke tests are a selection of these 117 cases.
 
-[View test cases](docs/TestCases.xlsx) | [Find tests by module](docs/TraceabilityMatrix.md) | [Review findings](docs/DefectReport.xlsx)
+[View test cases](docs/TestCases.xlsx) | [Find tests by module](docs/TraceabilityMatrix.md) | [Review findings](docs/DefectReport.xlsx) | [Project walkthrough](docs/Walkthrough.md)
 
 ## Project Structure
 

@@ -1,4 +1,4 @@
-const { test, expect, caseInfo } = require("../../utils/test");
+const { defineCases, expect } = require("../../utils/test");
 const { cents, dollars } = require("../../utils/helpers");
 
 // Messages the demo shows for rejected amounts. One shared pattern until the
@@ -29,18 +29,7 @@ const KNOWN_DEFECTS = {
     "D21: double-clicking Transfer submits it twice and moves double the amount",
 };
 
-// Each case gets its title and tags from the catalog (utils/testData.js).
-const caseTest = (id, body) => {
-  const { title, tag } = caseInfo(id);
-  const defect = KNOWN_DEFECTS[id];
-  if (defect)
-    test.fail(
-      title,
-      { tag, annotation: { type: "defect", description: defect } },
-      body,
-    );
-  else test(title, { tag }, body);
-};
+const caseTest = defineCases(KNOWN_DEFECTS);
 
 // Shared assertions for a transfer that the demo must reject.
 async function expectRejected({ transfer, overview, before }) {
