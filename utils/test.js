@@ -55,7 +55,9 @@ const test = base.extend({
       history,
       setup,
     });
-    if (info.status !== info.expectedStatus && !page.isClosed()) {
+    // Capture a screenshot whenever the test body failed, including cases
+    // marked test.fail() for a known defect, so the report shows the evidence.
+    if (["failed", "timedOut"].includes(info.status) && !page.isClosed()) {
       try {
         if (
           await page
